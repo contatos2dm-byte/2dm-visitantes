@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dois de Muitos - Transformação Social através da Arte e Conexão</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #6b8e5f;
+            --secondary: #8b6f47;
+            --accent: #d4a574;
+            --dark: #2c2c2c;
+            --light: #f5ede1;
+            --success: #4caf50;
+            --warning: #ff9800;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* ===== HEADER ===== */
+        header {
+            background: linear-gradient(135deg, rgba(107, 142, 95, 0.95), rgba(139, 111, 71, 0.95));
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: white;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            background: linear-gradient(135deg, rgba(107, 142, 95, 0.1), rgba(212, 165, 116, 0.1));
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.1), transparent);
+            border-radius: 50%;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin-bottom: 2rem;
+            font-style: italic;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(107, 142, 95, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--dark);
+            border: 2px solid var(--secondary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        section h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1.5rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            border-radius: 2px;
+        }
+
+        section > p {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 2rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* ===== IMPACT SECTION ===== */
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .impact-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--primary);
+        }
+
+        .impact-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .impact-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .impact-label {
+            font-size: 1.1rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        .impact-description {
+            font-size: 0.95rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* ===== STORIES SECTION ===== */
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .story-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(107, 142, 95, 0.2), rgba(212, 165, 116, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: var(--primary);
+        }
+
+        .story-content {
+            padding: 2rem;
+        }
+
+        .story-name {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .story-role {
+            font-size: 0.9rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .story-quote {
+            font-size: 1rem;
+            color: var(--dark);
+            line-height: 1.8;
+            font-style: italic;
+            border-left: 4px solid var(--primary);
+            padding-left: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .story-impact {
+            background: rgba(107, 142, 95, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            color: var(--dark);
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 300px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(107, 142, 95, 0.2), rgba(212, 165, 116, 0.2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: var(--primary);
+        }
+
+        .gallery-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            color: white;
+            padding: 1.5rem 1rem;
+            font-weight: 600;
+        }
+
+        /* ===== INITIATIVES SECTION ===== */
+        .initiatives-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .initiative-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid var(--primary);
+        }
+
+        .initiative-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .initiative-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .initiative-card h3 {
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .initiative-card p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* ===== INVESTMENT SECTION ===== */
+        .investment-section {
+            background: linear-gradient(135deg, rgba(107, 142, 95, 0.1), rgba(212, 165, 116, 0.1));
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem auto;
+            border: 2px solid var(--primary);
+        }
+
+        .investment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+            align-items: center;
+        }
+
+        .investment-content h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .investment-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            color: var(--dark);
+        }
+
+        .investment-list {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+
+        .investment-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--dark);
+        }
+
+        .investment-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .investment-image {
+            background: linear-gradient(135deg, rgba(107, 142, 95, 0.3), rgba(212, 165, 116, 0.3));
+            border-radius: 15px;
+            height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+        }
+
+        /* ===== CALL TO ACTION SECTION ===== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 20px;
+            margin: 4rem auto;
+        }
+
+        .cta-section h2 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section h2::after {
+            background: white;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-buttons .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1rem;
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-section {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            border: 2px solid var(--primary);
+            margin: 4rem auto;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2rem;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(107, 142, 95, 0.1);
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            font-size: 2rem;
+            color: var(--primary);
+            min-width: 50px;
+        }
+
+        .contact-details h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-details p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            opacity: 0.8;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .investment-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .cta-buttons .btn {
+                width: 100%;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.6s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">🌱 Dois de Muitos</a>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#impacto">Impacto</a>
+                <a href="#historias">Histórias</a>
+                <a href="#galeria">Galeria</a>
+                <a href="#iniciativas">Iniciativas</a>
+                <a href="#investimento">Investimento</a>
+                <a href="#contato">Contato</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Transformação Social através da Arte e Conexão</h1>
+            <p class="hero-subtitle">Conectando comunidades, cultivando sabedoria ancestral e gerando impacto real</p>
+            <p class="hero-description">
+                O Dois de Muitos é uma iniciativa colaborativa que une arte, poesia, tecnologia e sabedoria ancestral para transformar comunidades. Desde 2025, desenvolvemos projetos que conectam pessoas, geram renda para artistas e documentam aprendizados de comunidades intencionais.
+            </p>
+            <div class="hero-cta">
+                <a href="#investimento" class="btn btn-primary">Apoiar o Projeto</a>
+                <a href="#historias" class="btn btn-secondary">Ver Histórias de Impacto</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- IMPACT SECTION -->
+    <section id="impacto">
+        <h2>Nosso Impacto em Números</h2>
+        <p>Resultados mensuráveis que demonstram o alcance e a transformação gerada pelo Dois de Muitos</p>
+        <div class="impact-grid">
+            <div class="impact-card">
+                <div class="impact-number">3+</div>
+                <div class="impact-label">Anos de Pesquisa</div>
+                <div class="impact-description">Visitando comunidades intencionais e documentando aprendizados</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">50+</div>
+                <div class="impact-label">Comunidades Conectadas</div>
+                <div class="impact-description">Redes vivas de colaboração e transformação social</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">2</div>
+                <div class="impact-label">Livros Publicados</div>
+                <div class="impact-description">Poesias e relatos que documentam a jornada coletiva</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">100+</div>
+                <div class="impact-label">Pessoas Impactadas</div>
+                <div class="impact-description">Participantes em workshops, formações e trocas colaborativas</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">4</div>
+                <div class="impact-label">Iniciativas Principais</div>
+                <div class="impact-description">Avatar, Teias, Poesia, Ateliê de Manifestações Artísticas</div>
+            </div>
+            <div class="impact-card">
+                <div class="impact-number">∞</div>
+                <div class="impact-label">Potencial de Crescimento</div>
+                <div class="impact-description">Viagem-missão pelo Brasil em 2025 e além</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STORIES SECTION -->
+    <section id="historias">
+        <h2>Histórias de Transformação</h2>
+        <p>Vidas que foram tocadas e transformadas pelo Dois de Muitos</p>
+        <div class="stories-grid">
+            <div class="story-card">
+                <div class="story-image">👩‍🎨</div>
+                <div class="story-content">
+                    <div class="story-name">Maria Viseu</div>
+                    <div class="story-role">Pesquisadora e Artista</div>
+                    <div class="story-quote">
+                        "O Dois de Muitos me ajudou a reconhecer minhas práticas em outros. Descobri que não estava sozinha nessa jornada de transformação."
+                    </div>
+                    <div class="story-impact">
+                        <strong>Impacto:</strong> Reconhecimento de suas práticas e integração em uma rede colaborativa de artistas e pesquisadores
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <div class="story-image">🧘</div>
+                <div class="story-content">
+                    <div class="story-name">Keydi</div>
+                    <div class="story-role">Meditador e Pesquisador</div>
+                    <div class="story-quote">
+                        "Além das meditações, aprendi um método sistemático que me ajudou a estruturar minha pesquisa de forma profunda e organizada."
+                    </div>
+                    <div class="story-impact">
+                        <strong>Impacto:</strong> Desenvolvimento de metodologia própria e capacidade de estruturar pesquisas complexas
+                    </div>
+                </div>
+            </div>
+
+            <div class="story-card">
+                <div class="story-image">🌍</div>
+                <div class="story-content">
+                    <div class="story-name">Comunidades Visitadas</div>
+                    <div class="story-role">Parceiros de Transformação</div>
+                    <div class="story-quote">
+                        "Cada encontro é uma oportunidade de aprender, compartilhar e crescer juntos. O Dois de Muitos traz novas perspectivas e possibilidades."
+                    </div>
+                    <div class="story-impact">
+                        <strong>Impacto:</strong> Fortalecimento de redes locais, geração de renda e documentação de saberes ancestrais
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY SECTION -->
+    <section id="galeria">
+        <h2>Galeria de Momentos</h2>
+        <p>Fotos das comunidades, workshops e momentos que definem nossa jornada</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="gallery-placeholder">📸</div>
+                <div class="gallery-label">Workshop Avatar</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🏘️</div>
+                <div class="gallery-label">Comunidade Intencional</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">📚</div>
+                <div class="gallery-label">Lançamento de Livros</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🎨</div>
+                <div class="gallery-label">Ateliê de Criações</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🌱</div>
+                <div class="gallery-label">Plantio de Sementes</div>
+            </div>
+            <div class="gallery-item">
+                <div class="gallery-placeholder">🤝</div>
+                <div class="gallery-label">Encontros e Trocas</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INITIATIVES SECTION -->
+    <section id="iniciativas">
+        <h2>Nossas Iniciativas Principais</h2>
+        <p>Projetos que formam o coração do Dois de Muitos</p>
+        <div class="initiatives-grid">
+            <div class="initiative-card">
+                <div class="initiative-icon">🎭</div>
+                <h3>Workshop Avatar</h3>
+                <p>Formação intensiva sobre expressão pessoal, autenticidade e presença. Um espaço de acolhimento para descobrir quem somos além das máscaras.</p>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-icon">🌐</div>
+                <h3>Grupo Teias</h3>
+                <p>Compilação de aprendizados de 3 anos visitando comunidades intencionais. Uma rede viva de conexões, saberes e práticas colaborativas.</p>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-icon">📚</div>
+                <h3>Coletivo de Artes e Poesia</h3>
+                <p>Publicação de livros poéticos que documentam nossa jornada. Criações que refletem a beleza e profundidade do movimento coletivo.</p>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-icon">🪶</div>
+                <h3>Ateliê de Manifestações Artísticas Originárias</h3>
+                <p>Criação de itens próprios e apoio a comunidades. Arte ancestral, cerâmica, aromas e ecoindústrias em movimento contínuo.</p>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-icon">🚐</div>
+                <h3>Viagem-Missão pelo Brasil</h3>
+                <p>Levamos nossos projetos para diferentes regiões, conectando artistas, poetas e comunidades em uma jornada de trocas e transformação.</p>
+            </div>
+            <div class="initiative-card">
+                <div class="initiative-icon">💎</div>
+                <h3>NFTs e Vitrine Artística</h3>
+                <p>Criações digitais certificadas que documentam nossa jornada. Cada NFT representa um momento, inspiração e conexão.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INVESTMENT SECTION -->
+    <section id="investimento">
+        <div class="investment-section">
+            <h2 style="text-align: left; margin-bottom: 0;">Apoie Nossa Missão</h2>
+            <div class="investment-grid">
+                <div class="investment-content">
+                    <h3>Por que Investir no Dois de Muitos?</h3>
+                    <p>
+                        Sua contribuição financia uma missão de transformação social que conecta arte, tecnologia e sabedoria ancestral. Cada real investido gera impacto real em comunidades.
+                    </p>
+                    <ul class="investment-list">
+                        <li><strong>Impacto Comprovado:</strong> 100+ pessoas impactadas, 50+ comunidades conectadas</li>
+                        <li><strong>Modelo Sustentável:</strong> Geração de renda para artistas e comunidades</li>
+                        <li><strong>Documentação Rigorosa:</strong> Relatórios, publicações e NFTs que comprovam o trabalho</li>
+                        <li><strong>Rede Crescente:</strong> Viagem-missão pelo Brasil em 2025 expandirá o alcance</li>
+                        <li><strong>Retorno Social:</strong> Transformação de vidas, fortalecimento de redes, preservação de saberes</li>
+                        <li><strong>Transparência Total:</strong> Acesso a relatórios, fotos e histórias de impacto</li>
+                    </ul>
+                    <div class="cta-buttons">
+                        <a href="#contato" class="btn btn-primary">Conversar com Nossa Equipe</a>
+                        <a href="#" class="btn btn-outline">Baixar Relatório Completo</a>
+                    </div>
+                </div>
+                <div class="investment-image">
+                    🌍💚🎨
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALL TO ACTION SECTION -->
+    <section>
+        <div class="cta-section">
+            <h2>Pronto para Fazer Parte Dessa Transformação?</h2>
+            <p>
+                Seja um apoiador, investidor ou parceiro. Sua contribuição ajuda a financiar a viagem-missão e apoiar comunidades que cultivam transformação.
+            </p>
+            <div class="cta-buttons">
+                <a href="#contato" class="btn btn-secondary">Entrar em Contato</a>
+                <a href="#" class="btn btn-secondary">Conhecer Oportunidades de Edital</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contato" class="contact-section">
+        <h2>Vamos Conversar</h2>
+        <p style="text-align: center; margin-bottom: 2rem;">
+            Deixe seus dados e informações sobre seu interesse. Nossa equipe entrará em contato em breve.
+        </p>
+
+        <div class="contact-grid">
+            <form class="contact-form">
+                <div class="form-group">
+                    <label for="name">Nome Completo</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">E-mail</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Telefone (WhatsApp)</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+                <div class="form-group">
+                    <label for="interest">Tipo de Interesse</label>
+                    <select id="interest" name="interest" required>
+                        <option value="">Selecione uma opção</option>
+                        <option value="apoiador">Apoiador</option>
+                        <option value="investidor">Investidor</option>
+                        <option value="edital">Oportunidade de Edital</option>
+                        <option value="parceria">Parceria</option>
+                        <option value="voluntario">Voluntário</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="message">Mensagem</label>
+                    <textarea id="message" name="message" rows="5" placeholder="Conte-nos sobre seu interesse..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Enviar Mensagem</button>
+            </form>
+
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">💬</div>
+                    <div class="contact-details">
+                        <h3>WhatsApp</h3>
+                        <p>Atendimento direto e rápido</p>
+                        <p style="margin-top: 0.5rem;"><strong>(11) 99245-1218</strong></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div class="contact-details">
+                        <h3>E-mail</h3>
+                        <p>Envie suas propostas e dúvidas</p>
+                        <p style="margin-top: 0.5rem;"><strong>cristina.avatar@gmail.com</strong></p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">📅</div>
+                    <div class="contact-details">
+                        <h3>Agende uma Conversa</h3>
+                        <p>Reuniões personalizadas sobre investimento e parcerias</p>
+                        <a href="#" class="btn btn-primary" style="margin-top: 0.5rem; font-size: 0.85rem;">Agendar Reunião</a>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <div class="contact-icon">🎵</div>
+                    <div class="contact-details">
+                        <h3>Ouça Nossa Jornada</h3>
+                        <p>Podcast e músicas que documentam a transformação</p>
+                        <a href="https://open.spotify.com/show/2ZmtU4Z7EHwBjUiPrTxgAo" class="btn btn-primary" style="margin-top: 0.5rem; font-size: 0.85rem;">Spotify</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <h2 style="margin-bottom: 1rem; color: white;">Dois de Muitos</h2>
+            <p style="margin-bottom: 2rem; font-size: 1.05rem;">
+                Transformação social através da arte, conexão e sabedoria ancestral
+            </p>
+            <div class="footer-links">
+                <a href="https://open.spotify.com/show/2ZmtU4Z7EHwBjUiPrTxgAo">Podcast</a>
+                <a href="https://sites.google.com/alumni.usp.br/teias/inicio">Teias</a>
+                <a href="https://sites.google.com/site/treinamentoavatar">Avatar</a>
+                <a href="#iniciativas">Iniciativas</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <p style="margin-top: 2rem; font-size: 0.9rem; opacity: 0.9;">
+                © 2025 Coletivo Dois de Muitos. Sementes que germinam em movimento.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll para links internos
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Form submission
+        document.querySelector('.contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Obrigado! Nossa equipe entrará em contato em breve. 🌱');
+            this.reset();
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.impact-card, .story-card, .initiative-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
